@@ -4,7 +4,7 @@ title: FAQ
 
 # Často kladené dotazy
 
-Odpovědi na otázky, na které můžete narazit před nebo po jejich vyřešení.
+Odpovědi na otázky, na které byste mohli narazit předtím, než se s nimi setkáte, nebo poté, co se s nimi setkáte.
 
 ## Připojování
 
@@ -18,7 +18,7 @@ Běžné administrátorské heslo vašeho Pi-hole, které používáte k přihl�
 
 ### Zadal jsem správné heslo, ale stále se zobrazuje hlášení o nesprávném hesle
 
-Zkontrolujte, zda používáte aktuální heslo správce, případně heslo aplikace, pokud jste si jej samostatně nastavili v části **Nastavení > API**. Pokud jste nedávno změnili některou z těchto hodnot, aktualizujte ji také v nastavení připojení daného rozšíření. Zastaralé heslo uložené v rozšíření bude i nadále vykazovat chybu, i když jej na straně Pi-hole opravíte.
+Zkontrolujte, zda používáte aktuální heslo správce, případně heslo aplikace, pokud jste si jej samostatně nastavili v části **Nastavení > API**. Pokud jste nedávno změnili některou z těchto hodnot, aktualizujte ji také v nastavení připojení rozšíření. Zastaralé heslo uložené v rozšíření bude i nadále vykazovat chybu, i když jej na straně Pi-hole opravíte.
 
 ### Toto rozšíření se k mému Pi-hole vůbec nemůže připojit
 
