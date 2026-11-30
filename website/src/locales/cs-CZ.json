@@ -21,7 +21,7 @@
 			},
 			"groups": {
 				"title": "Skupiny a seznamy",
-				"description": "Zapněte nebo vypněte skupiny a seznamy blokovaných uživatelů a ihned poté aktualizujte gravity."
+				"description": "Zapněte nebo vypněte skupiny a seznamy blokovaných a ihned poté aktualizujte gravity."
 			},
 			"stats": {
 				"title": "Statistiky",
@@ -88,6 +88,6 @@
 	},
 	"footer": {
 		"madeBy": "Vyrobeno s {heart} od {author}",
-		"notAffiliated": "Není spojeno s Pi-hole"
+		"notAffiliated": "Není spojeno s projektem Pi-hole"
 	}
 }
