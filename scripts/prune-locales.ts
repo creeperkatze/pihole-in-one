@@ -6,10 +6,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const localesDirs = [join(root, 'src/locales'), join(root, 'website/src/locales')]
 const sourceFile = 'en-US.json'
 
-function prune(messages) {
-	const pruned = {}
+type Messages = { [key: string]: string | Messages }
+
+// Crowdin leaves untranslated strings empty, so they're removed to fall back to English
+function prune(messages: Messages): Messages {
+	const pruned: Messages = {}
 	for (const [key, value] of Object.entries(messages)) {
-		if (typeof value === 'object' && value !== null) {
+		if (typeof value === 'object') {
 			const nested = prune(value)
 			if (Object.keys(nested).length) pruned[key] = nested
 		} else if (value !== '') {

@@ -9,8 +9,8 @@ concurrency:
   group: i18n-management
 
 jobs:
-  pull-translations:
-    name: Pull Translations from Crowdin
+  pull:
+    name: Pull translations from Crowdin
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     concurrency:
@@ -51,7 +51,7 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Remove untranslated strings
+      - name: Prune untranslated strings
         run: pnpm intl:prune
 
       - name: Generate extension locales

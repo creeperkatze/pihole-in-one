@@ -12,15 +12,15 @@
 		"zip:firefox": "wxt zip -b firefox",
 		"postinstall": "wxt prepare",
 		"intl:generate": "node scripts/generate-locales.ts",
-		"intl:prune": "node scripts/prune-locales.js",
+		"intl:prune": "node scripts/prune-locales.ts",
 		"lint": "oxlint",
 		"lint:fix": "oxlint --fix",
 		"fmt": "oxfmt",
 		"fmt:check": "oxfmt --check",
 		"typecheck": "vue-tsc --noEmit",
 		"release": "pnpm version -m \"chore(release): v%s\"",
-		"preversion": "node scripts/changelog.js notes Unreleased",
-		"version": "node scripts/changelog.js release && git add CHANGELOG.md",
+		"preversion": "node scripts/changelog.ts notes Unreleased",
+		"version": "node scripts/changelog.ts release && git add CHANGELOG.md",
 		"postversion": "git push --follow-tags"
 	},
 	"dependencies": {

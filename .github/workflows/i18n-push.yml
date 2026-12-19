@@ -15,8 +15,8 @@ concurrency:
   group: i18n-management
 
 jobs:
-  push-translations:
-    name: Push Sources to Crowdin
+  push:
+    name: Push sources to Crowdin
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     concurrency:
