@@ -37,17 +37,23 @@
 					</span>
 					<span
 						v-if="settings.showUpdateBadge && piholeUpdateAvailable"
-						class="absolute -bottom-0.5 -inset-e-0.5 flex size-3.5 items-center justify-center rounded-full bg-sky-500 text-white"
+						class="absolute -bottom-0.5 -inset-e-0.5 flex size-3.5 items-center justify-center rounded-full bg-sky-500 text-black"
 					>
 						<ArrowUp class="size-2.5" :stroke-width="3" />
 					</span>
 				</button>
 				<button
-					class="flex items-center justify-center p-1.5 border-0 rounded-[5px] bg-transparent text-secondary hover:bg-surface-hover hover:text-primary transition-colors duration-150 cursor-pointer"
-					:title="t('popup.settings')"
+					class="relative flex items-center justify-center p-1.5 border-0 rounded-[5px] bg-transparent text-secondary hover:bg-surface-hover hover:text-primary transition-colors duration-150 cursor-pointer"
+					:title="settingsTitle"
 					@click="openOptions"
 				>
 					<Settings class="size-4" />
+					<span
+						v-if="updateAvailable"
+						class="absolute -bottom-0.5 -inset-e-0.5 flex size-3.5 items-center justify-center rounded-full bg-green-500 text-black"
+					>
+						<Download class="size-2.5" :stroke-width="3" />
+					</span>
 				</button>
 			</div>
 		</header>
@@ -133,72 +139,21 @@
 				</div>
 			</template>
 		</div>
-
-		<div class="flex shrink-0 items-center gap-2 border-t border-border px-3 py-1.5">
-			<div class="flex min-w-0 flex-1 items-center gap-2">
-				<span class="shrink-0 text-xs text-secondary">v{{ version }}</span>
-				<span v-if="updateChecking" class="flex min-w-0 items-center gap-1 text-xs text-muted">
-					<Loader2 class="size-4 shrink-0 animate-spin" aria-hidden="true" />
-					<span class="truncate">{{ t('popup.footer.checking') }}</span>
-				</span>
-				<a
-					v-else-if="isLatest"
-					href="https://github.com/creeperkatze/pihole-in-one/releases/latest"
-					target="_blank"
-					rel="noopener"
-					class="flex min-w-0 items-center gap-1 text-xs text-green-500 no-underline transition-colors hover:text-green-400"
-				>
-					<CheckCircle2 class="size-3.5 shrink-0" aria-hidden="true" />
-					<span class="truncate">{{ t('popup.footer.latestVersion') }}</span>
-				</a>
-				<a
-					v-else-if="latestVersion"
-					href="https://github.com/creeperkatze/pihole-in-one/releases/latest"
-					target="_blank"
-					rel="noopener"
-					class="flex min-w-0 items-center gap-1 text-xs text-yellow-500 no-underline transition-colors hover:text-yellow-400"
-				>
-					<Clock class="size-3.5 shrink-0" aria-hidden="true" />
-					<span class="truncate">{{ t('popup.footer.updateAvailable') }}</span>
-				</a>
-			</div>
-			<a
-				href="https://ko-fi.com/creeperkatze"
-				target="_blank"
-				rel="noopener"
-				class="flex shrink-0 items-center gap-1 text-xs text-[#FF5E5B] no-underline transition-colors hover:text-[#ff8e8c]"
-			>
-				<KofiIcon class="size-3.5" aria-hidden="true" />
-				<span>{{ t('popup.footer.donate') }}</span>
-			</a>
-			<a
-				href="https://github.com/creeperkatze/pihole-in-one"
-				target="_blank"
-				rel="noopener"
-				class="flex shrink-0 items-center gap-1 text-xs text-yellow-500 no-underline transition-colors hover:text-yellow-300"
-			>
-				<Star class="size-3.5 shrink-0" aria-hidden="true" />
-				<span>{{ t('popup.footer.starOnGitHub') }}</span>
-			</a>
-		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
 import {
 	ArrowUp,
-	CheckCircle2,
 	CircleAlert,
-	Clock,
+	Download,
 	ExternalLink,
 	House,
 	List,
-	Loader2,
 	RefreshCw,
 	Server,
 	Settings,
 	Shield,
-	Star,
 	Users,
 } from '@lucide/vue'
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
@@ -222,9 +177,7 @@ const { t } = useI18n()
 const route = useRoute()
 
 const version = browser.runtime.getManifest().version
-const latestVersion = ref<string | null>(null)
-const isLatest = ref(false)
-const updateChecking = ref(true)
+const updateAvailable = ref(false)
 
 const {
 	loading,
@@ -291,6 +244,12 @@ const openTitle = computed(() => {
 	return lines.join('\n')
 })
 
+const settingsTitle = computed(() =>
+	updateAvailable.value
+		? `${t('popup.settings')}\n${t('popup.footer.updateAvailable')}`
+		: t('popup.settings'),
+)
+
 const messageCount = computed(() => states.value[activeInstance.value]?.summary?.messageCount ?? 0)
 
 const tabs = computed<PopupTab[]>(() => [
@@ -316,12 +275,9 @@ onMounted(async () => {
 
 	try {
 		const tag = await getLatestVersionTag()
-		if (tag && tag !== version) latestVersion.value = tag
-		else if (tag) isLatest.value = true
+		updateAvailable.value = Boolean(tag && tag !== version)
 	} catch (err) {
 		console.error('[Pi-hole In One] Failed to check for updates:', err)
-	} finally {
-		updateChecking.value = false
 	}
 })
 

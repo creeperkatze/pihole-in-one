@@ -5,10 +5,16 @@
 ### Added
 
 - Added Czech translation.
+- Added a green badge on the popup's settings button that shows when a new version is available.
 
 ### Changed
 
 - The right-click menu is now off by default.
+- The badges on the popup header buttons now use black icons so they are easier to read.
+
+### Removed
+
+- Removed the footer from the popup. The version, Ko-fi and GitHub links are still in the settings.
 
 ## [1.5.0] - 2026-10-18
 
