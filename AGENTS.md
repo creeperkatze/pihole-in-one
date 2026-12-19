@@ -26,7 +26,7 @@ This project uses pnpm.
 
 ## Changelog
 
-- Add every user-facing change to `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Fixed` or `### Security`. Write entries for users. Never edit released sections.
+- Add every user-facing change to `## [Unreleased]` in `CHANGELOG.md`, under `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security`. Write entries for users, so describe what changes for them instead of repeating what you were told to change. Never edit released sections.
 - `pnpm release` moves the entries into the new version. That section becomes the GitHub release notes.
 
 For the folder layout, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
