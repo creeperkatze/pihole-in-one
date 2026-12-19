@@ -6,6 +6,10 @@
 
 - Added Czech translation.
 
+### Changed
+
+- The right-click menu is now off by default.
+
 ## [1.5.0] - 2026-10-18
 
 ### Added

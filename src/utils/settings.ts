@@ -44,7 +44,7 @@ export const DEFAULTS: ExtensionSettings = {
 	showSystemInfo: false,
 	showGravityUpdate: true,
 	showDomainAdd: true,
-	showContextMenu: true,
+	showContextMenu: false,
 }
 
 const settingsItem = storage.defineItem<ExtensionSettings>('local:settings', {
