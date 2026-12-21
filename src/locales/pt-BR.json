@@ -122,10 +122,6 @@
 			"fetchFailed": "Não foi possível obter o modo atual"
 		},
 		"footer": {
-			"checking": "Verificando",
-			"donate": "Doe",
-			"latestVersion": "Versão mais recente",
-			"starOnGitHub": "No GitHub",
 			"updateAvailable": "Atualização disponível"
 		},
 		"groups": {

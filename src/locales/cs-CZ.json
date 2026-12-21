@@ -285,10 +285,6 @@
 			"fixInPihole": "Oprava v Pi-hole"
 		},
 		"footer": {
-			"checking": "Kontroluji",
-			"donate": "Darujte",
-			"latestVersion": "Nejnovější verze",
-			"starOnGitHub": "Na GitHubu",
 			"updateAvailable": "Aktualizace k dispozici"
 		},
 		"groups": {
