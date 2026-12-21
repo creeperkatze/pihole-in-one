@@ -153,10 +153,6 @@
 			"fetchFailed": "Impossible de récupérer le statut"
 		},
 		"footer": {
-			"checking": "En cours de vérification",
-			"donate": "Faire un don",
-			"latestVersion": "Dernière version",
-			"starOnGitHub": "Sur GitHub",
 			"updateAvailable": "Mise à jour disponible"
 		},
 		"groups": {

@@ -153,10 +153,6 @@
 			"fetchFailed": "No se ha podido obtener el estado"
 		},
 		"footer": {
-			"checking": "Comprobando",
-			"donate": "Donar",
-			"latestVersion": "Última versión",
-			"starOnGitHub": "En GitHub",
 			"updateAvailable": "Actualización disponible"
 		},
 		"groups": {

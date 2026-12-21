@@ -285,10 +285,6 @@
 			"fixInPihole": "Im Pi-hole beheben"
 		},
 		"footer": {
-			"checking": "Wird überprüft",
-			"donate": "Spenden",
-			"latestVersion": "Neueste Version",
-			"starOnGitHub": "Auf GitHub",
 			"updateAvailable": "Aktualisierung verfügbar"
 		},
 		"groups": {
